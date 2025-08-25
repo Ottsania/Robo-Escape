@@ -1,0 +1,236 @@
+[gd_scene load_steps=10 format=3 uid="uid://c2vrl8td7ojxd"]
+
+[ext_resource type="Script" uid="uid://dhspox8h0b2ln" path="res://scripts/boss_map_1.gd" id="1_0k8i2"]
+[ext_resource type="PackedScene" uid="uid://5jt6tfju8fxs" path="res://scenes/room_space.tscn" id="1_17hpl"]
+[ext_resource type="PackedScene" uid="uid://15j83mapm8pf" path="res://scenes/conveyor.tscn" id="1_qebq4"]
+[ext_resource type="Texture2D" uid="uid://s12kbkl25qlo" path="res://art/Red_Node.png" id="3_og88e"]
+[ext_resource type="PackedScene" uid="uid://bgqvypq3t5bsn" path="res://scenes/crate_spawner.tscn" id="4_8ke8u"]
+[ext_resource type="PackedScene" uid="uid://b8a4h4fc1tflq" path="res://scenes/scrap_crate.tscn" id="5_5vpn7"]
+[ext_resource type="PackedScene" uid="uid://b53sa3co44oev" path="res://scenes/crusher_boss.tscn" id="7_d1ajh"]
+[ext_resource type="PackedScene" uid="uid://b060axfnrojyn" path="res://scenes/furnace.tscn" id="8_soki5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fn3f3"]
+bg_color = Color(0.745098, 0.8, 0.0509804, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[node name="Boss Map 1" type="Node2D"]
+script = ExtResource("1_0k8i2")
+
+[node name="Conveyor" parent="." instance=ExtResource("1_qebq4")]
+position = Vector2(546, 316)
+
+[node name="Conveyor2" parent="." instance=ExtResource("1_qebq4")]
+position = Vector2(546, 135)
+
+[node name="Room Space" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(50, 40)
+number = 40
+
+[node name="Room Space2" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(150, 100)
+number = 11
+
+[node name="Room Space3" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(50, 160)
+number = 10
+
+[node name="Room Space4" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(150, 220)
+
+[node name="Room Space5" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(50, 280)
+number = 25
+
+[node name="Room Space6" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(150, 340)
+number = 26
+
+[node name="Room Space7" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(50, 400)
+
+[node name="Room Space8" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(250, 40)
+
+[node name="Room Space9" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(250, 160)
+number = 12
+
+[node name="Room Space10" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(250, 280)
+number = 27
+
+[node name="Room Space11" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(250, 400)
+
+[node name="Room Space12" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(350, 100)
+number = 13
+
+[node name="Room Space13" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(350, 220)
+
+[node name="Room Space14" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(350, 340)
+number = 28
+
+[node name="Room Space15" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(450, 40)
+
+[node name="Room Space16" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(450, 160)
+number = 14
+
+[node name="Room Space17" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(450, 280)
+number = 29
+
+[node name="Room Space18" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(450, 400)
+
+[node name="Room Space19" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(550, 100)
+number = 15
+
+[node name="Room Space20" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(550, 220)
+
+[node name="Room Space21" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(550, 340)
+number = 30
+
+[node name="Room Space22" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(650, 400)
+
+[node name="Room Space23" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(650, 280)
+number = 31
+
+[node name="Room Space24" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(650, 160)
+number = 16
+
+[node name="Room Space25" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(650, 40)
+
+[node name="Room Space26" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(750, 100)
+number = 17
+
+[node name="Room Space27" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(750, 220)
+
+[node name="Room Space28" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(750, 340)
+number = 32
+
+[node name="Room Space29" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(850, 400)
+
+[node name="Room Space30" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(850, 280)
+number = 33
+
+[node name="Room Space31" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(850, 160)
+number = 18
+
+[node name="Room Space32" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(850, 40)
+
+[node name="Room Space33" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(950, 100)
+number = 19
+
+[node name="Room Space34" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(950, 220)
+
+[node name="Room Space35" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(950, 340)
+number = 34
+
+[node name="Room Space36" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(1050, 400)
+
+[node name="Room Space37" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(1050, 280)
+number = 35
+
+[node name="Room Space38" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(1050, 160)
+number = 20
+
+[node name="Room Space39" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(1050, 40)
+
+[node name="Room Space40" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(-30, 280)
+texture = ExtResource("3_og88e")
+number = 23
+in_fire = true
+
+[node name="Room Space41" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(-30, 340)
+texture = ExtResource("3_og88e")
+number = 24
+in_fire = true
+
+[node name="Room Space42" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(1122, 100)
+texture = ExtResource("3_og88e")
+number = 21
+in_fire = true
+
+[node name="Room Space43" parent="." instance=ExtResource("1_17hpl")]
+position = Vector2(1122, 160)
+texture = ExtResource("3_og88e")
+number = 22
+in_fire = true
+
+[node name="CrateSpawner" parent="." instance=ExtResource("4_8ke8u")]
+position = Vector2(-150, 100)
+left = true
+identifier = 1
+
+[node name="CrateSpawner2" parent="." instance=ExtResource("4_8ke8u")]
+position = Vector2(-50, 160)
+left = true
+identifier = 2
+
+[node name="CrateSpawner3" parent="." instance=ExtResource("4_8ke8u")]
+position = Vector2(1150, 280)
+identifier = 3
+
+[node name="CrateSpawner4" parent="." instance=ExtResource("4_8ke8u")]
+position = Vector2(1250, 340)
+identifier = 4
+
+[node name="Scrap Crate" parent="." instance=ExtResource("5_5vpn7")]
+position = Vector2(1050, 340)
+
+[node name="Crusher Boss" parent="." instance=ExtResource("7_d1ajh")]
+position = Vector2(776, 224)
+
+[node name="EnergyBar" type="ProgressBar" parent="."]
+offset_left = 301.0
+offset_top = -43.0
+offset_right = 762.0
+offset_bottom = -16.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_fn3f3")
+max_value = 300.0
+value = 250.0
+show_percentage = false
+
+[node name="FurnaceHitbox" parent="." instance=ExtResource("8_soki5")]
+position = Vector2(-30, 280)
+
+[node name="FurnaceHitbox2" parent="." instance=ExtResource("8_soki5")]
+position = Vector2(-30, 340)
+
+[node name="FurnaceHitbox3" parent="." instance=ExtResource("8_soki5")]
+position = Vector2(1122, 100)
+
+[node name="FurnaceHitbox4" parent="." instance=ExtResource("8_soki5")]
+position = Vector2(1122, 160)

@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://cd7blosydecr2"]
+
+[ext_resource type="Script" uid="uid://du2ra3th4q4lg" path="res://scripts/robot_spawner.gd" id="1_6kiru"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_a18hd"]
+radius = 6.0
+
+[node name="RobotSpawner" type="Area2D"]
+script = ExtResource("1_6kiru")
+
+[node name="Marker2D" type="Marker2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_a18hd")

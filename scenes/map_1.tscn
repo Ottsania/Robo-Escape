@@ -1,0 +1,904 @@
+[gd_scene load_steps=9 format=3 uid="uid://dij5n46ed75mg"]
+
+[ext_resource type="PackedScene" uid="uid://5jt6tfju8fxs" path="res://scenes/room_space.tscn" id="1_slwjq"]
+[ext_resource type="PackedScene" uid="uid://y8vfn4fmrsdb" path="res://scenes/enemy_robot.tscn" id="2_dbvgh"]
+[ext_resource type="Script" uid="uid://cqnqhqlxpsk4w" path="res://scripts/path_follow_2d.gd" id="2_o4ect"]
+
+[sub_resource type="Curve2D" id="Curve2D_jwuj0"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 81, -5, 0, 0, 0, 0, 151, -81, 0, 0, 0, 0, 209, -166, 0, 0, 0, 0, 333, -198, 0, 0, 0, 0, 443, -233, 0, 0, 0, 0, 544, -255, 0, 0, 0, 0, 630, -183.745, 0, 0, 0, 0, 746, -204, 0, 0, 0, 0, 868, -176, 0, 0, 0, 0, 986, -130, 0, 0, 0, 0, 1093, -79, 0, 0, 0, 0, 1131, -1.745, 0, 0, 0, 0, 1211, -3.745)
+}
+point_count = 14
+
+[sub_resource type="Curve2D" id="Curve2D_whsd2"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -30, 300, 0, 0, 0, 0, 50, 300, 0, 0, 0, 0, 200, 300, 0, 0, 0, 0, 258, 218, 0, 0, 0, 0, 413, 201, 0, 0, 0, 0, 521, 172, 0, 0, 0, 0, 658, 212, 0, 0, 0, 0, 766, 184, 0, 0, 0, 0, 873, 214, 0, 0, 0, 0, 976, 249, 0, 0, 0, 0, 1100, 300, 0, 0, 0, 0, 1180, 300)
+}
+point_count = 12
+
+[sub_resource type="Curve2D" id="Curve2D_coi62"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -31, 300, 0, 0, 0, 0, 50, 300, 0, 0, 0, 0, 200, 300, 0, 0, 0, 0, 350, 300, 0, 0, 0, 0, 500, 300, 0, 0, 0, 0, 650, 300, 0, 0, 0, 0, 800, 301, 0, 0, 0, 0, 950, 314, 0, 0, 0, 0, 1099, 300, 0, 0, 0, 0, 1180, 299)
+}
+point_count = 10
+
+[sub_resource type="Curve2D" id="Curve2D_uimk2"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -30, 300, 0, 0, 0, 0, 50, 300, 0, 0, 0, 0, 200, 300, 0, 0, 0, 0, 280, 353, 0, 0, 0, 0, 390, 396, 0, 0, 0, 0, 494, 358, 0, 0, 0, 0, 598, 417, 0, 0, 0, 0, 669, 380, 0, 0, 0, 0, 788, 392, 0, 0, 0, 0, 907, 377, 0, 0, 0, 0, 951, 309, 0, 0, 0, 0, 1100, 300, 0, 0, 0, 0, 1180, 299)
+}
+point_count = 13
+
+[sub_resource type="Curve2D" id="Curve2D_eaq0p"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -29, 300, 0, 0, 0, 0, 50, 300, 0, 0, 0, 0, 123, 372, 0, 0, 0, 0, 182, 428, 0, 0, 0, 0, 271, 496, 0, 0, 0, 0, 370, 479, 0, 0, 0, 0, 476, 498, 0, 0, 0, 0, 574, 484, 0, 0, 0, 0, 679, 467, 0, 0, 0, 0, 801, 498, 0, 0, 0, 0, 901, 460, 0, 0, 0, 0, 986, 422, 0, 0, 0, 0, 1068, 383, 0, 0, 0, 0, 1100, 300, 0, 0, 0, 0, 1180, 300)
+}
+point_count = 15
+
+[node name="Map1" type="Node2D"]
+
+[node name="Room Space" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(50, 300)
+number = 101
+victim = true
+
+[node name="Room Space2" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(200, 300)
+number = 123
+
+[node name="Room Space3" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(350, 300)
+number = 3
+
+[node name="Room Space4" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(500, 300)
+number = 4
+
+[node name="Room Space5" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(650, 300)
+number = 5
+
+[node name="Room Space6" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(800, 300)
+number = 6
+
+[node name="Room Space7" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(950, 314)
+number = 7
+
+[node name="Room Space8" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(1100, 300)
+number = 8
+
+[node name="Room Space9" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(120, 223)
+number = 102
+
+[node name="Room Space10" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(258, 218)
+number = 124
+
+[node name="Room Space11" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(302, 107)
+number = 104
+
+[node name="Room Space12" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(412, 72)
+number = 105
+
+[node name="Room Space13" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(178, 139)
+number = 103
+
+[node name="Room Space14" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(413, 201)
+number = 125
+
+[node name="Room Space15" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(521.5, 172)
+number = 126
+
+[node name="Room Space16" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(513, 50)
+number = 106
+
+[node name="Room Space17" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(599, 116)
+number = 107
+
+[node name="Room Space18" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(658, 212)
+number = 128
+
+[node name="Room Space19" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(715, 101)
+number = 108
+
+[node name="Room Space20" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(766, 184)
+number = 129
+
+[node name="Room Space21" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(873, 214)
+number = 130
+
+[node name="Room Space22" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(837, 129)
+number = 109
+
+[node name="Room Space23" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(955, 175)
+number = 110
+
+[node name="Room Space24" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(1062, 226)
+number = 111
+
+[node name="Room Space25" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(123, 372)
+
+[node name="Room Space26" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(182, 428)
+
+[node name="Room Space27" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(280, 353)
+
+[node name="Room Space28" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(271, 496)
+
+[node name="Room Space29" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(390, 396)
+
+[node name="Room Space30" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(370, 479)
+
+[node name="Room Space31" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(494, 358)
+
+[node name="Room Space33" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(598, 417)
+
+[node name="Room Space34" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(669, 380)
+
+[node name="Room Space35" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(476, 498)
+
+[node name="Room Space36" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(574, 484)
+
+[node name="Room Space37" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(679, 467)
+
+[node name="Room Space38" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(788, 392)
+
+[node name="Room Space39" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(907, 377)
+
+[node name="Room Space40" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(801, 498)
+
+[node name="Room Space41" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(901, 460)
+
+[node name="Room Space42" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(986, 422)
+
+[node name="Room Space43" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(1068, 383)
+
+[node name="Room Space44" parent="." instance=ExtResource("1_slwjq")]
+position = Vector2(976, 249)
+number = 131
+
+[node name="Path101" type="Path2D" parent="."]
+position = Vector2(-31, 280.745)
+curve = SubResource("Curve2D_jwuj0")
+
+[node name="PathFollow2D1" type="PathFollow2D" parent="Path101"]
+visible = false
+rotates = false
+cubic_interp = false
+loop = false
+script = ExtResource("2_o4ect")
+path = 101
+
+[node name="Enemy Robot" parent="Path101/PathFollow2D1" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D2" type="PathFollow2D" parent="Path101"]
+rotates = false
+cubic_interp = false
+loop = false
+script = ExtResource("2_o4ect")
+path = 101
+delay = 1
+
+[node name="Enemy Robot" parent="Path101/PathFollow2D2" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D3" type="PathFollow2D" parent="Path101"]
+rotates = false
+cubic_interp = false
+loop = false
+script = ExtResource("2_o4ect")
+path = 101
+delay = 2
+
+[node name="Enemy Robot" parent="Path101/PathFollow2D3" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D4" type="PathFollow2D" parent="Path101"]
+rotates = false
+cubic_interp = false
+loop = false
+script = ExtResource("2_o4ect")
+path = 101
+delay = 3
+
+[node name="Enemy Robot" parent="Path101/PathFollow2D4" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D5" type="PathFollow2D" parent="Path101"]
+rotates = false
+cubic_interp = false
+loop = false
+script = ExtResource("2_o4ect")
+path = 101
+delay = 4
+
+[node name="Enemy Robot" parent="Path101/PathFollow2D5" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D6" type="PathFollow2D" parent="Path101"]
+rotates = false
+cubic_interp = false
+loop = false
+script = ExtResource("2_o4ect")
+path = 101
+delay = 5
+
+[node name="Enemy Robot" parent="Path101/PathFollow2D6" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D7" type="PathFollow2D" parent="Path101"]
+rotates = false
+cubic_interp = false
+loop = false
+script = ExtResource("2_o4ect")
+path = 101
+delay = 6
+
+[node name="Enemy Robot" parent="Path101/PathFollow2D7" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D8" type="PathFollow2D" parent="Path101"]
+rotates = false
+cubic_interp = false
+loop = false
+script = ExtResource("2_o4ect")
+path = 101
+delay = 7
+
+[node name="Enemy Robot" parent="Path101/PathFollow2D8" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D9" type="PathFollow2D" parent="Path101"]
+rotates = false
+cubic_interp = false
+loop = false
+script = ExtResource("2_o4ect")
+path = 101
+delay = 8
+
+[node name="Enemy Robot" parent="Path101/PathFollow2D9" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D10" type="PathFollow2D" parent="Path101"]
+rotates = false
+cubic_interp = false
+loop = false
+script = ExtResource("2_o4ect")
+path = 101
+delay = 9
+
+[node name="Enemy Robot" parent="Path101/PathFollow2D10" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D11" type="PathFollow2D" parent="Path101"]
+rotates = false
+cubic_interp = false
+loop = false
+script = ExtResource("2_o4ect")
+path = 101
+delay = 10
+
+[node name="Enemy Robot" parent="Path101/PathFollow2D11" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D12" type="PathFollow2D" parent="Path101"]
+rotates = false
+cubic_interp = false
+loop = false
+script = ExtResource("2_o4ect")
+path = 101
+delay = 11
+
+[node name="Enemy Robot" parent="Path101/PathFollow2D12" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D13" type="PathFollow2D" parent="Path101"]
+rotates = false
+cubic_interp = false
+loop = false
+script = ExtResource("2_o4ect")
+path = 101
+delay = 12
+
+[node name="Enemy Robot" parent="Path101/PathFollow2D13" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D14" type="PathFollow2D" parent="Path101"]
+rotates = false
+cubic_interp = false
+loop = false
+script = ExtResource("2_o4ect")
+path = 101
+delay = 13
+
+[node name="Enemy Robot" parent="Path101/PathFollow2D14" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D15" type="PathFollow2D" parent="Path101"]
+rotates = false
+cubic_interp = false
+loop = false
+script = ExtResource("2_o4ect")
+path = 101
+delay = 14
+
+[node name="Enemy Robot" parent="Path101/PathFollow2D15" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D16" type="PathFollow2D" parent="Path101"]
+rotates = false
+cubic_interp = false
+loop = false
+script = ExtResource("2_o4ect")
+path = 101
+delay = 15
+
+[node name="Enemy Robot" parent="Path101/PathFollow2D16" instance=ExtResource("2_dbvgh")]
+
+[node name="Path102" type="Path2D" parent="."]
+position = Vector2(0, -22)
+curve = SubResource("Curve2D_whsd2")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path102"]
+visible = false
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 102
+delay = 1
+
+[node name="Enemy Robot" parent="Path102/PathFollow2D" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D2" type="PathFollow2D" parent="Path102"]
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 102
+delay = 2
+
+[node name="Enemy Robot" parent="Path102/PathFollow2D2" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D3" type="PathFollow2D" parent="Path102"]
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 102
+delay = 3
+
+[node name="Enemy Robot" parent="Path102/PathFollow2D3" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D4" type="PathFollow2D" parent="Path102"]
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 102
+delay = 4
+
+[node name="Enemy Robot" parent="Path102/PathFollow2D4" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D5" type="PathFollow2D" parent="Path102"]
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 102
+delay = 5
+
+[node name="Enemy Robot" parent="Path102/PathFollow2D5" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D6" type="PathFollow2D" parent="Path102"]
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 102
+delay = 6
+
+[node name="Enemy Robot" parent="Path102/PathFollow2D6" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D7" type="PathFollow2D" parent="Path102"]
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 102
+delay = 7
+
+[node name="Enemy Robot" parent="Path102/PathFollow2D7" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D8" type="PathFollow2D" parent="Path102"]
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 102
+delay = 8
+
+[node name="Enemy Robot" parent="Path102/PathFollow2D8" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D9" type="PathFollow2D" parent="Path102"]
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 102
+delay = 9
+
+[node name="Enemy Robot" parent="Path102/PathFollow2D9" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D10" type="PathFollow2D" parent="Path102"]
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 102
+delay = 10
+
+[node name="Enemy Robot" parent="Path102/PathFollow2D10" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D11" type="PathFollow2D" parent="Path102"]
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 102
+delay = 11
+
+[node name="Enemy Robot" parent="Path102/PathFollow2D11" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D12" type="PathFollow2D" parent="Path102"]
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 102
+delay = 12
+
+[node name="Enemy Robot" parent="Path102/PathFollow2D12" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D13" type="PathFollow2D" parent="Path102"]
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 102
+delay = 13
+
+[node name="Enemy Robot" parent="Path102/PathFollow2D13" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D14" type="PathFollow2D" parent="Path102"]
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 102
+delay = 14
+
+[node name="Enemy Robot" parent="Path102/PathFollow2D14" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D15" type="PathFollow2D" parent="Path102"]
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 102
+delay = 15
+
+[node name="Enemy Robot" parent="Path102/PathFollow2D15" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D16" type="PathFollow2D" parent="Path102"]
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 102
+delay = 16
+
+[node name="Enemy Robot" parent="Path102/PathFollow2D16" instance=ExtResource("2_dbvgh")]
+
+[node name="Path103" type="Path2D" parent="."]
+position = Vector2(0, -22)
+curve = SubResource("Curve2D_coi62")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path103"]
+visible = false
+position = Vector2(-31, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 103
+delay = 3
+
+[node name="Enemy Robot" parent="Path103/PathFollow2D" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D2" type="PathFollow2D" parent="Path103"]
+position = Vector2(-30.9988, 300)
+progress = 0.00244141
+rotates = false
+script = ExtResource("2_o4ect")
+path = 103
+delay = 4
+
+[node name="Enemy Robot" parent="Path103/PathFollow2D2" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D3" type="PathFollow2D" parent="Path103"]
+position = Vector2(-30.9988, 300)
+progress = 0.00244141
+rotates = false
+script = ExtResource("2_o4ect")
+path = 103
+delay = 5
+
+[node name="Enemy Robot" parent="Path103/PathFollow2D3" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D4" type="PathFollow2D" parent="Path103"]
+position = Vector2(-30.9988, 300)
+progress = 0.00244141
+rotates = false
+script = ExtResource("2_o4ect")
+path = 103
+delay = 6
+
+[node name="Enemy Robot" parent="Path103/PathFollow2D4" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D5" type="PathFollow2D" parent="Path103"]
+position = Vector2(-30.9988, 300)
+progress = 0.00244141
+rotates = false
+script = ExtResource("2_o4ect")
+path = 103
+delay = 7
+
+[node name="Enemy Robot" parent="Path103/PathFollow2D5" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D6" type="PathFollow2D" parent="Path103"]
+position = Vector2(-30.9988, 300)
+progress = 0.00244141
+rotates = false
+script = ExtResource("2_o4ect")
+path = 103
+delay = 8
+
+[node name="Enemy Robot" parent="Path103/PathFollow2D6" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D7" type="PathFollow2D" parent="Path103"]
+position = Vector2(-30.9988, 300)
+progress = 0.00244141
+rotates = false
+script = ExtResource("2_o4ect")
+path = 103
+delay = 9
+
+[node name="Enemy Robot" parent="Path103/PathFollow2D7" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D8" type="PathFollow2D" parent="Path103"]
+position = Vector2(-30.9988, 300)
+progress = 0.00244141
+rotates = false
+script = ExtResource("2_o4ect")
+path = 103
+delay = 10
+
+[node name="Enemy Robot" parent="Path103/PathFollow2D8" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D9" type="PathFollow2D" parent="Path103"]
+position = Vector2(-30.9988, 300)
+progress = 0.00244141
+rotates = false
+script = ExtResource("2_o4ect")
+path = 103
+delay = 11
+
+[node name="Enemy Robot" parent="Path103/PathFollow2D9" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D10" type="PathFollow2D" parent="Path103"]
+position = Vector2(-30.9988, 300)
+progress = 0.00244141
+rotates = false
+script = ExtResource("2_o4ect")
+path = 103
+delay = 12
+
+[node name="Enemy Robot" parent="Path103/PathFollow2D10" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D11" type="PathFollow2D" parent="Path103"]
+position = Vector2(-30.9988, 300)
+progress = 0.00244141
+rotates = false
+script = ExtResource("2_o4ect")
+path = 103
+delay = 13
+
+[node name="Enemy Robot" parent="Path103/PathFollow2D11" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D12" type="PathFollow2D" parent="Path103"]
+position = Vector2(-30.9988, 300)
+progress = 0.00244141
+rotates = false
+script = ExtResource("2_o4ect")
+path = 103
+delay = 14
+
+[node name="Enemy Robot" parent="Path103/PathFollow2D12" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D13" type="PathFollow2D" parent="Path103"]
+position = Vector2(-30.9988, 300)
+progress = 0.00244141
+rotates = false
+script = ExtResource("2_o4ect")
+path = 103
+delay = 15
+
+[node name="Enemy Robot" parent="Path103/PathFollow2D13" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D14" type="PathFollow2D" parent="Path103"]
+position = Vector2(-30.9988, 300)
+progress = 0.00244141
+rotates = false
+script = ExtResource("2_o4ect")
+path = 103
+delay = 16
+
+[node name="Enemy Robot" parent="Path103/PathFollow2D14" instance=ExtResource("2_dbvgh")]
+
+[node name="Path104" type="Path2D" parent="."]
+position = Vector2(0, -22)
+curve = SubResource("Curve2D_uimk2")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path104"]
+visible = false
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 104
+delay = 3
+
+[node name="Enemy Robot" parent="Path104/PathFollow2D" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D2" type="PathFollow2D" parent="Path104"]
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 104
+delay = 4
+
+[node name="Enemy Robot" parent="Path104/PathFollow2D2" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D3" type="PathFollow2D" parent="Path104"]
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 104
+delay = 5
+
+[node name="Enemy Robot" parent="Path104/PathFollow2D3" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D4" type="PathFollow2D" parent="Path104"]
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 104
+delay = 6
+
+[node name="Enemy Robot" parent="Path104/PathFollow2D4" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D5" type="PathFollow2D" parent="Path104"]
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 104
+delay = 7
+
+[node name="Enemy Robot" parent="Path104/PathFollow2D5" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D6" type="PathFollow2D" parent="Path104"]
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 104
+delay = 8
+
+[node name="Enemy Robot" parent="Path104/PathFollow2D6" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D7" type="PathFollow2D" parent="Path104"]
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 104
+delay = 9
+
+[node name="Enemy Robot" parent="Path104/PathFollow2D7" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D8" type="PathFollow2D" parent="Path104"]
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 104
+delay = 10
+
+[node name="Enemy Robot" parent="Path104/PathFollow2D8" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D9" type="PathFollow2D" parent="Path104"]
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 104
+delay = 11
+
+[node name="Enemy Robot" parent="Path104/PathFollow2D9" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D10" type="PathFollow2D" parent="Path104"]
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 104
+delay = 12
+
+[node name="Enemy Robot" parent="Path104/PathFollow2D10" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D11" type="PathFollow2D" parent="Path104"]
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 104
+delay = 13
+
+[node name="Enemy Robot" parent="Path104/PathFollow2D11" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D12" type="PathFollow2D" parent="Path104"]
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 104
+delay = 14
+
+[node name="Enemy Robot" parent="Path104/PathFollow2D12" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D13" type="PathFollow2D" parent="Path104"]
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 104
+delay = 15
+
+[node name="Enemy Robot" parent="Path104/PathFollow2D13" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D14" type="PathFollow2D" parent="Path104"]
+position = Vector2(-30, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 104
+delay = 16
+
+[node name="Enemy Robot" parent="Path104/PathFollow2D14" instance=ExtResource("2_dbvgh")]
+
+[node name="Path105" type="Path2D" parent="."]
+position = Vector2(0, -22)
+curve = SubResource("Curve2D_eaq0p")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Path105"]
+visible = false
+position = Vector2(-29, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 105
+delay = 4
+
+[node name="Enemy Robot" parent="Path105/PathFollow2D" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D2" type="PathFollow2D" parent="Path105"]
+position = Vector2(-29, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 105
+delay = 5
+
+[node name="Enemy Robot" parent="Path105/PathFollow2D2" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D3" type="PathFollow2D" parent="Path105"]
+position = Vector2(-29, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 105
+delay = 6
+
+[node name="Enemy Robot" parent="Path105/PathFollow2D3" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D4" type="PathFollow2D" parent="Path105"]
+position = Vector2(-29, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 105
+delay = 7
+
+[node name="Enemy Robot" parent="Path105/PathFollow2D4" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D5" type="PathFollow2D" parent="Path105"]
+position = Vector2(-29, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 105
+delay = 8
+
+[node name="Enemy Robot" parent="Path105/PathFollow2D5" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D6" type="PathFollow2D" parent="Path105"]
+position = Vector2(-29, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 105
+delay = 9
+
+[node name="Enemy Robot" parent="Path105/PathFollow2D6" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D7" type="PathFollow2D" parent="Path105"]
+position = Vector2(-29, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 105
+delay = 10
+
+[node name="Enemy Robot" parent="Path105/PathFollow2D7" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D8" type="PathFollow2D" parent="Path105"]
+position = Vector2(-29, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 105
+delay = 11
+
+[node name="Enemy Robot" parent="Path105/PathFollow2D8" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D9" type="PathFollow2D" parent="Path105"]
+position = Vector2(-29, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 105
+delay = 12
+
+[node name="Enemy Robot" parent="Path105/PathFollow2D9" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D10" type="PathFollow2D" parent="Path105"]
+position = Vector2(-29, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 105
+delay = 13
+
+[node name="Enemy Robot" parent="Path105/PathFollow2D10" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D11" type="PathFollow2D" parent="Path105"]
+position = Vector2(-29, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 105
+delay = 14
+
+[node name="Enemy Robot" parent="Path105/PathFollow2D11" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D12" type="PathFollow2D" parent="Path105"]
+visible = false
+position = Vector2(-29, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 105
+delay = 15
+
+[node name="Enemy Robot" parent="Path105/PathFollow2D12" instance=ExtResource("2_dbvgh")]
+
+[node name="PathFollow2D13" type="PathFollow2D" parent="Path105"]
+visible = false
+position = Vector2(-29, 300)
+rotates = false
+script = ExtResource("2_o4ect")
+path = 105
+delay = 16
+
+[node name="Enemy Robot" parent="Path105/PathFollow2D13" instance=ExtResource("2_dbvgh")]

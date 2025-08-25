@@ -1,0 +1,77 @@
+[gd_scene load_steps=10 format=3 uid="uid://5jt6tfju8fxs"]
+
+[ext_resource type="Script" uid="uid://d0evxec77vh4t" path="res://scripts/room_space.gd" id="1_bxupi"]
+[ext_resource type="Texture2D" uid="uid://oaqchmjr7gxj" path="res://art/Light_Blue_Node.png" id="1_ivn2b"]
+[ext_resource type="Script" uid="uid://bnroybyebhk50" path="res://scripts/room_detection.gd" id="3_nrnnj"]
+[ext_resource type="Script" uid="uid://c3qjnbu2i4puk" path="res://scripts/boss_detector.gd" id="4_pcwgk"]
+[ext_resource type="Script" uid="uid://blvpv5mdohwxg" path="res://scripts/enemy_detector.gd" id="5_bw6m0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_apubq"]
+radius = 0.707107
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7g54m"]
+radius = 0.707107
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1jj5f"]
+radius = 0.707107
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ikjak"]
+radius = 0.707107
+
+[node name="Room Space" type="Sprite2D"]
+scale = Vector2(2, 2)
+texture = ExtResource("1_ivn2b")
+script = ExtResource("1_bxupi")
+
+[node name="Number" type="Label" parent="."]
+visible = false
+offset_left = -5.0
+offset_top = -29.5
+offset_right = 5.0
+offset_bottom = -6.5
+
+[node name="VictimDetector" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("3_nrnnj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VictimDetector"]
+shape = SubResource("CircleShape2D_apubq")
+
+[node name="BossDetector" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("4_pcwgk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BossDetector"]
+shape = SubResource("CircleShape2D_7g54m")
+
+[node name="Label" type="Label" parent="."]
+visible = false
+offset_left = -13.0
+offset_top = -22.0
+offset_right = 30.0
+offset_bottom = 1.0
+theme_override_font_sizes/font_size = 10
+text = "asfad"
+
+[node name="EnemyDetector" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("5_bw6m0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyDetector"]
+shape = SubResource("CircleShape2D_1jj5f")
+
+[node name="CrateDetector" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 65536
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CrateDetector"]
+shape = SubResource("CircleShape2D_ikjak")
+
+[connection signal="in_range" from="VictimDetector" to="." method="_on_victim_detector_in_range"]
+[connection signal="out_of_range" from="VictimDetector" to="." method="_on_victim_detector_out_of_range"]
+[connection signal="in_danger" from="BossDetector" to="." method="_on_boss_detector_in_danger"]
+[connection signal="out_of_danger" from="BossDetector" to="." method="_on_boss_detector_out_of_danger"]
+[connection signal="enemy_present" from="EnemyDetector" to="." method="_on_enemy_detector_enemy_present"]

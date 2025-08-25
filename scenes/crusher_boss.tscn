@@ -1,0 +1,95 @@
+[gd_scene load_steps=12 format=3 uid="uid://b53sa3co44oev"]
+
+[ext_resource type="Script" uid="uid://b4srqap5tayke" path="res://scripts/crusher_boss.gd" id="1_yc5mg"]
+[ext_resource type="Texture2D" uid="uid://wsex0re1rlr5" path="res://art/Crusher_Boss.png" id="2_2lmvp"]
+[ext_resource type="Script" uid="uid://c8tiepyi0s75w" path="res://scripts/sightbox.gd" id="3_y7vme"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gyy8x"]
+atlas = ExtResource("2_2lmvp")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h0qly"]
+atlas = ExtResource("2_2lmvp")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kve4x"]
+atlas = ExtResource("2_2lmvp")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1publ"]
+atlas = ExtResource("2_2lmvp")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k5khu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gyy8x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h0qly")
+}],
+"loop": true,
+"name": &"crushing",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kve4x")
+}],
+"loop": false,
+"name": &"down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1publ")
+}],
+"loop": false,
+"name": &"up",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yir61"]
+size = Vector2(8, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1m8kb"]
+size = Vector2(4.93333, 5.26667)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sl4wr"]
+size = Vector2(8, 8)
+
+[node name="Crusher Boss" type="CharacterBody2D"]
+scale = Vector2(30, 30)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_yc5mg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0.0333333, -3)
+sprite_frames = SubResource("SpriteFrames_k5khu")
+animation = &"down"
+autoplay = "up"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.0333334, -2.38419e-07)
+shape = SubResource("RectangleShape2D_yir61")
+disabled = true
+
+[node name="Sightbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sightbox"]
+position = Vector2(4.76837e-07, 0)
+shape = SubResource("RectangleShape2D_1m8kb")
+
+[node name="Nodebox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("3_y7vme")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Nodebox"]
+position = Vector2(0.0333334, -3.17891e-08)
+shape = SubResource("RectangleShape2D_sl4wr")
+disabled = true

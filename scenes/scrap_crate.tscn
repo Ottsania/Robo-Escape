@@ -1,0 +1,72 @@
+[gd_scene load_steps=10 format=3 uid="uid://b8a4h4fc1tflq"]
+
+[ext_resource type="Script" uid="uid://pxf8toqpb6yn" path="res://scripts/scrap_crate.gd" id="1_5yru3"]
+[ext_resource type="Texture2D" uid="uid://c5rx3tx6o3b26" path="res://art/Crate.png" id="2_l4tdq"]
+[ext_resource type="Script" uid="uid://c3qjnbu2i4puk" path="res://scripts/boss_detector.gd" id="3_flgt8"]
+[ext_resource type="Script" uid="uid://d1tpsjs4dmwc1" path="res://scripts/node_detector.gd" id="3_teagk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5hejd"]
+atlas = ExtResource("2_l4tdq")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_buwq1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5hejd")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aypsi"]
+size = Vector2(10, 13)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qwffw"]
+radius = 0.25
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wkd8q"]
+size = Vector2(10, 13)
+
+[node name="Scrap Crate" type="CharacterBody2D"]
+scale = Vector2(4, 4)
+collision_layer = 65536
+collision_mask = 0
+script = ExtResource("1_5yru3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-1, -4)
+sprite_frames = SubResource("SpriteFrames_buwq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3.5)
+shape = SubResource("RectangleShape2D_aypsi")
+
+[node name="NodeDetector" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 16384
+script = ExtResource("3_teagk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NodeDetector"]
+position = Vector2(0, -3.5)
+shape = SubResource("CircleShape2D_qwffw")
+
+[node name="BossDetector" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("3_flgt8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BossDetector"]
+position = Vector2(0, -3.5)
+shape = SubResource("RectangleShape2D_wkd8q")
+
+[node name="Debug" type="Label" parent="."]
+visible = false
+offset_left = -19.25
+offset_top = -33.5
+offset_right = 20.75
+offset_bottom = -10.5
+
+[connection signal="in_danger" from="BossDetector" to="." method="_on_boss_detector_in_danger"]
+[connection signal="out_of_danger" from="BossDetector" to="." method="_on_boss_detector_out_of_danger"]

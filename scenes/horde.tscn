@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dq3axvy0mptb1"]
+
+[ext_resource type="Texture2D" uid="uid://s12kbkl25qlo" path="res://art/Red_Node.png" id="1_4qx84"]
+[ext_resource type="Script" uid="uid://ct8id3px83u80" path="res://scripts/horde.gd" id="2_3ofle"]
+
+[node name="Horde" type="Sprite2D"]
+position = Vector2(-481, 347)
+scale = Vector2(60, 60)
+texture = ExtResource("1_4qx84")
+script = ExtResource("2_3ofle")

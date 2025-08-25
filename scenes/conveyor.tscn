@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3 uid="uid://15j83mapm8pf"]
+
+[ext_resource type="Texture2D" uid="uid://cjg40q82krxdd" path="res://art/Conveyor_Belt.png" id="1_ga3bs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nifns"]
+atlas = ExtResource("1_ga3bs")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q6bru"]
+atlas = ExtResource("1_ga3bs")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v7jnl"]
+atlas = ExtResource("1_ga3bs")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tlwev"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nifns")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q6bru")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v7jnl")
+}],
+"loop": true,
+"name": &"go",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3yhpd"]
+size = Vector2(32, 11)
+
+[node name="Conveyor" type="Area2D"]
+scale = Vector2(36, 11)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_tlwev")
+animation = &"go"
+autoplay = "go"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_3yhpd")
+disabled = true

@@ -1,0 +1,162 @@
+[gd_scene load_steps=10 format=3 uid="uid://dsg7fn6awj6af"]
+
+[ext_resource type="Script" path="res://scenes/main.gd" id="1_5nsxj"]
+[ext_resource type="PackedScene" uid="uid://dij5n46ed75mg" path="res://scenes/map_1.tscn" id="1_ak78h"]
+[ext_resource type="PackedScene" uid="uid://fp1osia3vquc" path="res://scenes/victim.tscn" id="3_3kj0s"]
+[ext_resource type="Texture2D" uid="uid://c4wciakb336y6" path="res://art/Blue_Node.png" id="4_dxk1r"]
+[ext_resource type="Script" path="res://scenes/ui.gd" id="4_tvn2n"]
+[ext_resource type="PackedScene" uid="uid://lpmt3rrfjbhw" path="res://scenes/card.tscn" id="6_56xjf"]
+[ext_resource type="Texture2D" uid="uid://j5mqh3mnowgk" path="res://art/Green_Node.png" id="7_pvmoe"]
+[ext_resource type="PackedScene" uid="uid://dq3axvy0mptb1" path="res://scenes/horde.tscn" id="8_dfwai"]
+[ext_resource type="PackedScene" uid="uid://b6pd2kxsfgbld" path="res://crusher_boss.tscn" id="9_r88tl"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_5nsxj")
+
+[node name="Map1" parent="." instance=ExtResource("1_ak78h")]
+
+[node name="Victim" parent="." instance=ExtResource("3_3kj0s")]
+position = Vector2(51, 287)
+
+[node name="UI" type="CanvasLayer" parent="."]
+script = ExtResource("4_tvn2n")
+
+[node name="Cards" type="CanvasLayer" parent="UI"]
+
+[node name="Card" parent="UI/Cards" instance=ExtResource("6_56xjf")]
+visible = false
+position = Vector2(80, 610)
+
+[node name="Card2" parent="UI/Cards" instance=ExtResource("6_56xjf")]
+visible = false
+position = Vector2(180, 610)
+
+[node name="Card3" parent="UI/Cards" instance=ExtResource("6_56xjf")]
+visible = false
+position = Vector2(280, 610)
+
+[node name="Card4" parent="UI/Cards" instance=ExtResource("6_56xjf")]
+visible = false
+position = Vector2(380, 610)
+
+[node name="Card5" parent="UI/Cards" instance=ExtResource("6_56xjf")]
+visible = false
+position = Vector2(480, 610)
+
+[node name="Card6" parent="UI/Cards" instance=ExtResource("6_56xjf")]
+visible = false
+position = Vector2(580, 610)
+
+[node name="Card7" parent="UI/Cards" instance=ExtResource("6_56xjf")]
+visible = false
+position = Vector2(680, 610)
+
+[node name="Card8" parent="UI/Cards" instance=ExtResource("6_56xjf")]
+visible = false
+position = Vector2(780, 610)
+
+[node name="Card9" parent="UI/Cards" instance=ExtResource("6_56xjf")]
+visible = false
+position = Vector2(880, 610)
+
+[node name="Card10" parent="UI/Cards" instance=ExtResource("6_56xjf")]
+visible = false
+position = Vector2(980, 610)
+
+[node name="PickLeft" parent="UI/Cards" instance=ExtResource("6_56xjf")]
+visible = false
+position = Vector2(400, 330)
+scale = Vector2(6, 6)
+upsizable = false
+card_type = "Left"
+
+[node name="Label2" type="Label" parent="UI/Cards/PickLeft"]
+offset_left = -16.0
+offset_top = -52.8333
+offset_right = 17.0
+offset_bottom = -29.8333
+text = "Add"
+
+[node name="PickRight" parent="UI/Cards" instance=ExtResource("6_56xjf")]
+visible = false
+position = Vector2(750, 330)
+scale = Vector2(6, 6)
+upsizable = false
+card_type = "Right"
+
+[node name="Label2" type="Label" parent="UI/Cards/PickRight"]
+offset_left = -15.0
+offset_top = -53.1667
+offset_right = 18.0
+offset_bottom = -30.1667
+text = "Add"
+
+[node name="Energy" type="CanvasLayer" parent="UI"]
+
+[node name="Energy1" type="Sprite2D" parent="UI/Energy"]
+position = Vector2(1082, 15)
+texture = ExtResource("4_dxk1r")
+
+[node name="Energy2" type="Sprite2D" parent="UI/Energy"]
+position = Vector2(1102, 15)
+texture = ExtResource("4_dxk1r")
+
+[node name="Energy3" type="Sprite2D" parent="UI/Energy"]
+position = Vector2(1122, 15)
+texture = ExtResource("4_dxk1r")
+
+[node name="Label" type="Label" parent="UI/Energy"]
+offset_left = 1075.0
+offset_top = 22.0
+offset_right = 1128.0
+offset_bottom = 45.0
+text = "Energy"
+
+[node name="EndTurn" type="Button" parent="UI"]
+offset_left = 1048.0
+offset_top = 592.0
+offset_right = 1126.0
+offset_bottom = 623.0
+text = "End Turn"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="UI"]
+
+[node name="Label" type="Label" parent="UI/CanvasLayer"]
+offset_left = 1060.0
+offset_top = 88.0
+offset_right = 1144.0
+offset_bottom = 111.0
+text = "Movement"
+
+[node name="Movement1" type="Sprite2D" parent="UI/CanvasLayer"]
+visible = false
+position = Vector2(1140, 80)
+texture = ExtResource("7_pvmoe")
+
+[node name="Movement2" type="Sprite2D" parent="UI/CanvasLayer"]
+visible = false
+position = Vector2(1120, 80)
+texture = ExtResource("7_pvmoe")
+
+[node name="Movement3" type="Sprite2D" parent="UI/CanvasLayer"]
+visible = false
+position = Vector2(1100, 80)
+texture = ExtResource("7_pvmoe")
+
+[node name="Movement4" type="Sprite2D" parent="UI/CanvasLayer"]
+visible = false
+position = Vector2(1080, 80)
+texture = ExtResource("7_pvmoe")
+
+[node name="Movement5" type="Sprite2D" parent="UI/CanvasLayer"]
+visible = false
+position = Vector2(1060, 80)
+texture = ExtResource("7_pvmoe")
+
+[node name="Horde" parent="." instance=ExtResource("8_dfwai")]
+position = Vector2(-692, 326)
+
+[node name="Crusher_Boss" parent="." instance=ExtResource("9_r88tl")]
+position = Vector2(427, 210)
+
+[connection signal="pressed" from="UI/EndTurn" to="." method="_on_end_turn_pressed"]
